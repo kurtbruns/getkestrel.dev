@@ -5,6 +5,7 @@
     {{- /* Same order as the header nav, so the two read as one set. */}}
     <nav class="foot-nav">
       {{ with site.GetPage "/docs" }}<a href="{{ .RelPermalink }}">Docs</a>{{ else }}<a href="{{ site.Params.repoApp }}/tree/main/docs">Docs</a>{{ end }}
+      <a href="{{ site.Params.newsletterURL }}">News</a>
       <a href="{{ site.Params.repoApp }}">GitHub</a>
       <a href="{{ "contact/" | relURL }}">Contact</a>
     </nav>

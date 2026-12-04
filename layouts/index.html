@@ -292,6 +292,27 @@
   </div>
 </section>
 
+{{/* -------------------------------------------------------- newsletter */}}
+{{- /* For the visitor who reached the two steps and isn't taking either today. The form
+       is Kestrel's own Plain embed (Settings → Ways to subscribe → Embed a form) for the
+       instance at params.newsletterURL: a plain POST to its /subscribe, which answers
+       with its own "check your email" page. No script and nothing through our Worker. */ -}}
+<section class="section news" id="newsletter">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Kestrel News</p>
+      <h2>Get the latest updates</h2>
+      <p>Hear about new releases and what changed in them.</p>
+    </div>
+    <form class="news-form" action="{{ site.Params.newsletterURL }}/subscribe" method="post">
+      <input type="email" name="email" required placeholder="you@example.com" autocomplete="email" aria-label="Your email address">
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <p class="news-fine">We'll email you a link to confirm. Unsubscribe anytime.
+      <a href="{{ site.Params.newsletterURL }}">Read the latest post &rarr;</a></p>
+  </div>
+</section>
+
 {{/* --------------------------------------------------------- final cta */}}
 <section class="section cta-end">
   <div class="wrap">
