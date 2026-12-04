@@ -389,11 +389,12 @@ function writeForAgents(sets, mdUrls) {
     const pages = new Map(set.pages.map((p) => [p.path, p]));
     for (const { path } of set.pages) { full.push(copy(path)); }
     // Each README section is its own llms.txt section (issue #100), so an agent reading only
-    // this file sees what the landing shows: the steps, numbered as the README numbers them
-    // (a step with no page stays in the list as plain text), apart from the guides and
-    // reference after them. The README's blurb says what the section is, and its link text
-    // labels each page, since it names the step (Write your first post) where the page's
-    // own title may cover more (Write and send a post); the page's first paragraph follows.
+    // this file sees what the landing shows: the steps in one section, numbered as the README
+    // numbers them, and the guides and the reference each in their own. A step with no page
+    // stays in its list as plain text, so the numbers still match. The README's blurb says
+    // what the section is. Its link text labels each page, since it names the step (Write
+    // your first post) where the page's own title may cover more (Write and send a post),
+    // and the page's first paragraph follows.
     for (const sec of set.index.sections) {
       const entries = sec.items.map(({ text, href }, i) => {
         const marker = sec.numbered ? `${i + 1}.` : "-";
@@ -403,7 +404,9 @@ function writeForAgents(sets, mdUrls) {
           const md = readFileSync(join(DOCS_DIR, path), "utf8");
           return `${marker} ${link(path, text, firstPara(md))}`;
         }
-        return `${marker} ${path && mdUrls.has(path) ? `[${text}](${mdUrls.get(path)})` : text}`;
+        // No page of its own: a link to another set's page, or plain text, whose own links
+        // (Do this, as [Deploy](deploy.md) describes) still have to land on the copies.
+        return `${marker} ${path && mdUrls.has(path) ? `[${text}](${mdUrls.get(path)})` : rewriteLinks(text, mdUrls, set.dir)}`;
       });
       if (!entries.length) { continue; }
       const blurb = rewriteLinks(sec.blurb, mdUrls, set.dir).replace(/\s+/g, " ").trim();

@@ -142,7 +142,7 @@ The sync also writes the Markdown copies of the pages and `/llms.txt` (issue #66
 
 ```bash
 ls content/docs/*.md content/docs/publishing/*.md | grep -vc _index   # pages synced
-grep -c '^- \[.*\](https://getkestrel.dev/docs' static/llms.txt     # = pages + 2 landings
+grep -cE '^(-|[0-9]+\.) \[.*\]\(https://getkestrel.dev/docs' static/llms.txt   # = pages + 2 landings (a numbered step is `1.`, not `-`)
 grep -ohE 'https://getkestrel.dev/[^)# ]+' static/llms.txt static/docs.md static/docs/*.md static/docs/publishing/*.md \
   | sort -u | while read -r u; do [ -f "static${u#https://getkestrel.dev}" ] || echo "missing: $u"; done
 ```

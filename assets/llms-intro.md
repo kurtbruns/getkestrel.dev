@@ -20,7 +20,7 @@ Kestrel is not a hosted service: someone deploys and runs each instance. For one
 ## What it takes
 
 - A Cloudflare account, with the domain's DNS on Cloudflare; an AWS account, to send through Amazon SES; Node.js 22 or later, and Git; and a GitHub account, or another Git host, for the instance's repository.
-- Kestrel installs from npm as `@kurtbruns/kestrel`. An instance is a small repository of its own that names the release it runs, so upgrading is installing a newer one. Kestrel's command-line client is the npm package `kestrel`, and `npx kestrel init` writes a new instance's repository, as [Deploy the app](https://getkestrel.dev/docs/deploy.md) describes.
+- A new instance starts with `npx kestrel init`, as [Deploy the app](https://getkestrel.dev/docs/deploy.md) describes. `kestrel` is Kestrel's command-line client, a separate npm package from the app, `@kurtbruns/kestrel`. `init` writes the instance from the app's package: a small repository of its own that names the release it runs, so upgrading is installing a newer one.
 - It's free and open source under the MIT license, with no per-subscriber fees: you pay Amazon SES's rates per email. Cloudflare's free Workers plan suits a list of up to about 1,000 subscribers; a larger list belongs on Cloudflare's $5 Workers Paid plan.
 - It's TypeScript on Cloudflare Workers and D1. The dashboard and the API sit behind Cloudflare Access; the reader pages are public.
 
@@ -28,4 +28,4 @@ Kestrel is not a hosted service: someone deploys and runs each instance. For one
 
 Kestrel is built on one API, and the web editor and Claude are both clients of it. Add Kestrel as a connector in Claude Desktop or claude.ai, or sign Claude Code in, and Claude works as the publisher who connected it: from proofreading a draft to scheduling its send, with its changes shown as theirs, made through Claude. The same guardrails hold: a scheduled post waits out its review window, and can still be moved or cancelled.
 
-Claude Code signs in with the CLI, `npx kestrel login` and the instance's address, then calls the API as whoever signed in with `npx kestrel api`, whose `--list` describes every route. The sign-in works once the developer turns on Cloudflare's Managed OAuth, as [Allow Claude to connect](https://getkestrel.dev/docs/allow-claude.md) describes. The publisher's steps are in [Connect Claude](https://getkestrel.dev/docs/publishing/connect-claude.md).
+Claude Code signs in with Kestrel's CLI: `npx kestrel login` with the instance's address. It then calls the API through `npx kestrel api`, as whoever signed in, and `npx kestrel api --list` describes every route. The connector and the CLI sign-in both work once the developer turns on Cloudflare's Managed OAuth, as [Allow Claude to connect](https://getkestrel.dev/docs/allow-claude.md) describes. The publisher's steps are in [Connect Claude](https://getkestrel.dev/docs/publishing/connect-claude.md).
