@@ -50,6 +50,7 @@
   --measure-prose: 44rem;
   --radius: 12px;
   --radius-sm: 8px;
+  --header-bar: 64px;         /* the site header's height, less its border; 60px on a phone */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -167,7 +168,7 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 60px;
+  height: var(--header-bar);
 }
 .brand {
   display: inline-flex;
@@ -591,6 +592,7 @@ pre .muted { color: var(--muted); }
   .section { padding: 56px 0; }
   .hero { padding: 64px 0 24px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  :root { --header-bar: 60px; }
   /* The nav stays on a phone in a tighter row, so there's no menu to open. The links and
      the button keep a thumb-sized hit area. */
   .site-header .wrap { gap: 6px; }
@@ -621,7 +623,7 @@ pre .muted { color: var(--muted); }
 /* -------------------------------------------------------------------- docs */
 
 .docs {
-  --header-h: 3.8125rem;      /* 61px: site header 60px + its 1px border */
+  --header-h: calc(var(--header-bar) + 1px);   /* the site header and its 1px border */
   --docs-w: 64rem;            /* container width — matches the top bar */
   --docs-pad: 1.5rem;         /* 24px side padding */
   --docs-rail-w: 12.5rem;
