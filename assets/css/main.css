@@ -184,8 +184,8 @@ h1, h2, h3 {
 .nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
 .nav a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
 .nav a:hover { color: var(--ink); }
-.nav .btn { color: var(--accent-fg); }
-.nav .btn:hover { color: var(--accent-fg); }
+/* Outlined and compact: the header is on every page, so the filled pill stays the hero's. */
+.nav .btn { color: var(--ink); font-size: 14px; padding: 5px 14px; white-space: nowrap; }
 
 /* ------------------------------------------------------------------- hero */
 
@@ -575,7 +575,14 @@ pre .muted { color: var(--muted); }
   .section { padding: 56px 0; }
   .hero { padding: 64px 0 24px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .nav .nav-link { display: none; }       /* keep only the CTA on small screens */
+  /* Every nav item stays on a phone: three short ones fit a tighter row, so there's no menu
+     to open. The links and the button keep a thumb-sized hit area. */
+  .site-header .wrap { gap: 6px; }
+  .brand { gap: 8px; font-size: 18px; }
+  .nav { gap: 4px; }
+  .nav .nav-link { display: inline-flex; align-items: center; height: 44px; padding: 0 5px; font-size: 14px; }
+  .nav .btn { position: relative; padding: 4px 10px; font-size: 13.5px; margin-left: 4px; }
+  .nav .btn::after { content: ""; position: absolute; inset: -8px 0; }
   .flow-step { grid-template-columns: 1fr; row-gap: 2px; }
   .flow-step::before { grid-column: 1; grid-row: auto; padding-top: 0; }
   .flow-step h3 { grid-column: 1; grid-row: auto; }
@@ -583,6 +590,11 @@ pre .muted { color: var(--muted); }
   .robots .chat-body { padding: 18px 16px; gap: 18px; }
   .robots .msg-you { max-width: 100%; font-size: 15.5px; }
   .robots .msg-claude p { font-size: 15.5px; }
+}
+/* The narrowest phones keep the mark and drop the word. Clipped, not display: none, so the
+   home link keeps its name. */
+@media (max-width: 359px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* -------------------------------------------------------------------- docs */
