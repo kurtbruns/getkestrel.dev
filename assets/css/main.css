@@ -50,6 +50,7 @@
   --measure-prose: 44rem;
   --radius: 12px;
   --radius-sm: 8px;
+  --header-bar: 64px;         /* the site header's height, less its border; 60px on a phone */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -167,7 +168,7 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 18px;
-  height: 60px;
+  height: var(--header-bar);
 }
 .brand {
   display: inline-flex;
@@ -184,8 +185,8 @@ h1, h2, h3 {
 .nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
 .nav a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
 .nav a:hover { color: var(--ink); }
-.nav .btn { color: var(--accent-fg); }
-.nav .btn:hover { color: var(--accent-fg); }
+/* Outlined and compact: the header is on every page, so the filled pill stays the hero's. */
+.nav .btn { color: var(--ink); font-size: 14px; padding: 5px 14px; white-space: nowrap; }
 
 /* ------------------------------------------------------------------- hero */
 
@@ -528,6 +529,23 @@ h1, h2, h3 {
   padding: 6px 12px;
 }
 
+/* -------------------------------------------------------------- newsletter */
+
+/* One row: the address and the button, wrapping to two on a phone. The field is a
+   rectangle with the contact form's corners, so it reads as a field beside the pills. */
+.news .section-head { margin-bottom: 24px; }
+.news-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 30rem; }
+.news-form input {
+  flex: 1 1 220px; min-width: 0;
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 13px;
+}
+.news-form input::placeholder { color: var(--muted); }
+.news-form input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.news-fine { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+.news-fine a { color: var(--ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.news-fine a:hover { text-decoration-color: currentColor; }
+
 /* ----------------------------------------------------------------- cta end */
 
 .cta-end { text-align: center; }
@@ -575,7 +593,15 @@ pre .muted { color: var(--muted); }
   .section { padding: 56px 0; }
   .hero { padding: 64px 0 24px; }
   .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-  .nav .nav-link { display: none; }       /* keep only the CTA on small screens */
+  :root { --header-bar: 60px; }
+  /* The nav stays on a phone in a tighter row, so there's no menu to open. The links and
+     the button keep a thumb-sized hit area. */
+  .site-header .wrap { gap: 6px; }
+  .brand { gap: 8px; font-size: 18px; }
+  .nav { gap: 4px; }
+  .nav .nav-link { display: inline-flex; align-items: center; height: 44px; padding: 0 5px; font-size: 14px; }
+  .nav .btn { position: relative; padding: 4px 10px; font-size: 13.5px; margin-left: 4px; }
+  .nav .btn::after { content: ""; position: absolute; inset: -8px 0; }
   .flow-step { grid-template-columns: 1fr; row-gap: 2px; }
   .flow-step::before { grid-column: 1; grid-row: auto; padding-top: 0; }
   .flow-step h3 { grid-column: 1; grid-row: auto; }
@@ -584,11 +610,21 @@ pre .muted { color: var(--muted); }
   .robots .msg-you { max-width: 100%; font-size: 15.5px; }
   .robots .msg-claude p { font-size: 15.5px; }
 }
+/* All four items don't fit beside the wordmark below this, so GitHub goes: it's the least
+   use on a phone, and the footer still has it. */
+@media (max-width: 409px) {
+  .nav .nav-repo { display: none; }
+}
+/* The narrowest phones keep the mark and drop the word. Clipped, not display: none, so the
+   home link keeps its name. */
+@media (max-width: 359px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 /* -------------------------------------------------------------------- docs */
 
 .docs {
-  --header-h: 3.8125rem;      /* 61px: site header 60px + its 1px border */
+  --header-h: calc(var(--header-bar) + 1px);   /* the site header and its 1px border */
   --docs-w: 64rem;            /* container width — matches the top bar */
   --docs-pad: 1.5rem;         /* 24px side padding */
   --docs-rail-w: 12.5rem;

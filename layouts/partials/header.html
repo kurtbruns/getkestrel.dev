@@ -9,8 +9,10 @@
            back to the source-of-truth setup guide on GitHub. */}}
       {{ with site.GetPage "/docs" }}<a class="nav-link" href="{{ .RelPermalink }}">Docs</a>
       {{ else }}<a class="nav-link" href="{{ site.Params.repoApp }}/tree/main/docs">Docs</a>{{ end }}
-      <a class="nav-link" href="{{ site.Params.repoApp }}">GitHub</a>
-      <a class="btn" href="{{ "/" | relURL }}#get-started">Get started</a>
+      <a class="nav-link" href="{{ site.Params.newsletterURL }}">News</a>
+      {{- /* nav-repo: the one link a narrow phone drops, since the footer has it too. */}}
+      <a class="nav-link nav-repo" href="{{ site.Params.repoApp }}">GitHub</a>
+      <a class="btn btn-ghost" href="{{ "/" | relURL }}#get-started">Get started</a>
     </nav>
   </div>
 </header>

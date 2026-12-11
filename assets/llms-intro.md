@@ -2,7 +2,7 @@
 
 > Kestrel is an open-source, self-hosted newsletter app that runs on your own Cloudflare account and sends through Amazon SES. Write in Markdown, preview the exact email, schedule with a cancelable review window, and send to confirmed subscribers, in the web editor or by asking Claude, while you keep the list, the consent record, the delivery record, and a permanent per-post archive.
 
-This is getkestrel.dev, Kestrel's website and docs. The app, its issues, and its changelog are at https://github.com/kurtbruns/kestrel, and a live demo is at https://demo.getkestrel.dev.
+This is getkestrel.dev, Kestrel's website and docs. The app, its issues, and its changelog are at https://github.com/kurtbruns/kestrel, and a live demo is at https://demo.getkestrel.dev. Kestrel's own newsletter, with news of new releases, is at https://news.getkestrel.dev, itself a Kestrel instance.
 
 ## When Kestrel fits
 
