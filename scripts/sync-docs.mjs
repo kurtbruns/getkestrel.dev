@@ -42,6 +42,8 @@
  * URL plus .md (/docs/deploy/ → /docs/deploy.md, a set's landing /docs/publishing/
  * → /docs/publishing.md), with links between pages pointing at the other copies,
  * and an /llms.txt that lists them (and /llms-full.txt, all of them in one file).
+ * llms.txt follows the READMEs: a `## Set: Section` per README section, with its
+ * blurb and its list, numbered as the README numbers it (issue #100).
  * Hugo copies static/ into public/ as it is, so they move with the pin like the
  * HTML does, with no step of their own.
  *
@@ -208,7 +210,10 @@ const SETS = [
 const anchor = (s) => s.toLowerCase().replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
 
 /** Read a README: its title, its intro, and each section with its blurb, its
- *  numbering, and the pages it lists, in order. */
+ *  numbering, and the pages it lists, in order. A section's `items` are every
+ *  entry of its list, linked or not, as { text, href }: an index may list a step
+ *  with no page of its own (href ""), and llms.txt keeps it, so its numbers match
+ *  the README's. */
 function readIndex(md) {
   let title = "";
   const intro = [];
@@ -225,14 +230,19 @@ function readIndex(md) {
     let m;
     if (!title && (m = line.match(/^#\s+(.+?)\s*$/))) { title = m[1]; continue; }
     if ((m = line.match(/^##\s+(.+?)\s*$/))) {
-      sections.push({ title: m[1], id: anchor(m[1]), blurb: [], numbered: false, pages: [], unread: [] });
+      sections.push({ title: m[1], id: anchor(m[1]), blurb: [], numbered: false, pages: [], unread: [], items: [] });
       listed = false;
       continue;
     }
-    if (cur && /^\s*(\d+\.|[-*])\s+/.test(line)) { listed = true; }
+    const entry = cur && line.match(/^\s*(\d+\.|[-*])\s+(.*?)\s*$/);
+    if (entry) {
+      listed = true;
+      cur.numbered = /\d/.test(entry[1]);
+      const link = entry[2].match(/^\[([^\]]+)\]\(([^)]+)\)/);
+      cur.items.push(link ? { text: link[1], href: link[2] } : { text: entry[2], href: "" });
+    }
     const item = line.match(/^\s*(\d+\.|[-*])\s+.*?\]\(([^)]+)\)/);
     if (cur && item) {
-      cur.numbered = /\d/.test(item[1]);
       if (PAGE_PATH.test(item[2])) { cur.pages.push(item[2]); }
       else if (LOCAL_MD.test(item[2])) { cur.unread.push(item[2]); }
       continue;
@@ -369,19 +379,39 @@ function writeForAgents(sets, mdUrls) {
     writeFileSync(file, `${withByline}\n`);
     return withByline;
   };
-  const link = (path, title, about) => `- [${title}](${mdUrls.get(path)}): ${about}`;
+  const link = (path, title, about) => `[${title}](${mdUrls.get(path)}): ${about}`;
   const lines = [];
   const full = [];
   for (const set of sets) {
     const readme = posix.join(set.dir, "README.md");
     full.push(copy(readme));
-    lines.push(`## ${set.name}`, "", link(readme, set.index.title, `the index of these pages. ${firstPara(set.index.intro)}`));
-    for (const { path, slug } of set.pages) {
-      const md = readFileSync(join(DOCS_DIR, path), "utf8");
-      full.push(copy(path));
-      lines.push(link(path, firstH1(md, slug), firstPara(md)));
+    lines.push(`## ${set.name}`, "", `- ${link(readme, set.index.title, `the index of these pages. ${firstPara(set.index.intro)}`)}`, "");
+    const pages = new Map(set.pages.map((p) => [p.path, p]));
+    for (const { path } of set.pages) { full.push(copy(path)); }
+    // Each README section is its own llms.txt section (issue #100), so an agent reading only
+    // this file sees what the landing shows: the steps in one section, numbered as the README
+    // numbers them, and the guides and the reference each in their own. A step with no page
+    // stays in its list as plain text, so the numbers still match. The README's blurb says
+    // what the section is. Its link text labels each page, since it names the step (Write
+    // your first post) where the page's own title may cover more (Write and send a post),
+    // and the page's first paragraph follows.
+    for (const sec of set.index.sections) {
+      const entries = sec.items.map(({ text, href }, i) => {
+        const marker = sec.numbered ? `${i + 1}.` : "-";
+        const path = href && posix.join(set.dir, href);
+        const page = path && pages.get(path);
+        if (page) {
+          const md = readFileSync(join(DOCS_DIR, path), "utf8");
+          return `${marker} ${link(path, text, firstPara(md))}`;
+        }
+        // No page of its own: a link to another set's page, or plain text, whose own links
+        // (Do this, as [Deploy](deploy.md) describes) still have to land on the copies.
+        return `${marker} ${path && mdUrls.has(path) ? `[${text}](${mdUrls.get(path)})` : rewriteLinks(text, mdUrls, set.dir)}`;
+      });
+      if (!entries.length) { continue; }
+      const blurb = rewriteLinks(sec.blurb, mdUrls, set.dir).replace(/\s+/g, " ").trim();
+      lines.push(`## ${set.name}: ${sec.title}`, "", ...(blurb ? [blurb, ""] : []), ...entries, "");
     }
-    lines.push("");
   }
   // The pitch, from assets/llms-intro.md: what Kestrel is and when it fits, written from
   // the landing page's copy (layouts/index.html), so the refresh-from-kestrel skill checks
