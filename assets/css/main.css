@@ -531,13 +531,14 @@ h1, h2, h3 {
 
 /* -------------------------------------------------------------- newsletter */
 
-/* One row: the address and the button, wrapping to two on a phone. */
+/* One row: the address and the button, wrapping to two on a phone. The field is a
+   rectangle with the contact form's corners, so it reads as a field beside the pills. */
 .news .section-head { margin-bottom: 24px; }
 .news-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 30rem; }
 .news-form input {
   flex: 1 1 220px; min-width: 0;
   font: inherit; font-size: 16px; color: var(--ink); background: var(--card);
-  border: 1px solid var(--line-strong); border-radius: 999px; padding: 10px 18px;
+  border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 13px;
 }
 .news-form input::placeholder { color: var(--muted); }
 .news-form input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
