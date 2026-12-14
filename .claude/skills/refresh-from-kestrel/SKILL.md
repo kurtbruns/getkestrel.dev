@@ -205,14 +205,14 @@ Include a checklist so the reviewer can see what was and wasn't done:
 
 ### 7. Check it live
 
-A merge to `main` deploys (`.github/workflows/deploy.yml`). Once that run is green, check what visitors get: a synced docs page the release changed shows its new text, and each landing edit is on the live page.
+A merge to `main` deploys (`.github/workflows/deploy.yml`). Once that run is green, check what visitors get: the site reports the new version, and each landing edit is on the live page.
 
 ```bash
-curl -s https://getkestrel.dev/docs/<slug>/ | grep -c '<a phrase the release added>'
+curl -s https://getkestrel.dev/version.json   # {"tag":"vX.Y.Z","version":"X.Y.Z"}
 curl -s https://getkestrel.dev/ | grep -c '<an edited landing phrase>'
 ```
 
-Slugs are the file names in `content/docs/`. Check `curl -s https://getkestrel.dev/llms.txt | head -8` names the new version too. Report the merged PR, the Deploy run, and what each check found.
+`/version.json` is written by the build from `.kestrel-version`, the same pin the build syncs `/docs/` from, so the new tag there means the docs are that release's. Report the merged PR, the Deploy run, and what each check found.
 
 ## Guardrails
 

@@ -1,0 +1,6 @@
+{{- /* /version.json: the kestrel release this build documents, for a check after a
+       deploy. It reads the pin in .kestrel-version, the tag CI and deploy sync /docs/
+       from, as the docs' byline does (partials/docs-release.html), so a local server
+       names the pin too, not the checkout it previews. */ -}}
+{{- $tag := os.ReadFile ".kestrel-version" | strings.TrimSpace -}}
+{{- dict "tag" $tag "version" (strings.TrimPrefix "v" $tag) | jsonify }}

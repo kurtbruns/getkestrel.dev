@@ -25,6 +25,18 @@ turnstileSiteKey = '0x4AAAAAAFPrnxhdh0_sZDHN'
 # doesn't emit empty /tags and /categories term pages and feeds.
 [taxonomies]
 
+# /version.json: the kestrel release this build documents, the pin in .kestrel-version,
+# for a check after a deploy (layouts/index.version.json). The home page keeps Hugo's
+# default outputs beside it.
+[outputFormats.version]
+  mediaType = 'application/json'
+  baseName = 'version'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['html', 'rss', 'version']
+
 [markup]
   [markup.tableOfContents]
     startLevel = 2
