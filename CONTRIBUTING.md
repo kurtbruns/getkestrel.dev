@@ -25,7 +25,7 @@ The `/docs/` guides are not committed here. `scripts/sync-docs.mjs` builds them 
 Which kestrel to sync from differs by environment, on purpose:
 
 - **Local dev** reads a local checkout, `$KESTREL_DOCS_SRC` or else `~/Git/kestrel`, so you can preview against uncommitted doc changes. With no checkout the site still builds, without `/docs/`.
-- **CI and prod** (`.github/workflows/ci.yml`, `deploy.yml`) clone the kestrel **release tag** pinned in `.kestrel-version`, so the live docs only move when that file is bumped, not on every merge into kestrel.
+- **CI and prod** (`.github/workflows/ci.yml`, `deploy.yml`) clone the kestrel **release tag** pinned in `.kestrel-version`, so the live docs only move when that file is bumped, not on every merge into kestrel. The build writes that pin to `/version.json`, which is how to check after a deploy that the live site is on a release.
 
 The landing screenshots (`assets/img/*.png`) are captured from a running, seeded kestrel dev server by `scripts/shots.mjs` (`npm run shots`); regenerate them when the app's editor or dashboard UI changes.
 
